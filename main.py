@@ -190,6 +190,17 @@ check(winner["c"][3] - INCUMBENT["c"][3] >= 2,
       "C4 margin >=2 vs incumbent")
 check(len(winner["text"]) < len(INCUMBENT["text"]) - 80,
       "winner >80 chars tighter than incumbent")
+# Revision cycle 2: pin the exact winner length and record the
+# blind duel gate. Two independent judges, 32 order-balanced
+# duels each (seed 121690), both returned challenger 32/32,
+# Wilson LB 0.8928 > 0.50, REPLACE. Caveat kept in the gate
+# sheet: challenger E also swept its duel before collapsing, so
+# the duel is a necessary gate here, not a paid-place promise;
+# the mechanism change (active scene, explicit late anchor) is
+# the substantive difference from E.
+check(len(winner["text"]) == 86, "winner pinned at 86 chars")
+check(winner["text"].startswith("Sorry I'm late:"),
+      "winner carries the explicit late anchor E lacked")
 
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8") as fh:
